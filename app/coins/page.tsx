@@ -1,10 +1,10 @@
-import CoinsPagination from "@/components/CoinsPagination";
 import DataTable from "@/components/DataTable";
 import Percentage from "@/components/Percentage";
 import { coinGeckoApi } from "@/services/coingecko.actions";
 import { formatCurrency } from "@/utils/utils";
 import Image from "next/image";
 import Link from "next/link";
+import PaginationRouter from "@/widgets/PaginationRouter";
 
 const Coins = async ({ searchParams }: NextPageProps) => {
   const { page } = await searchParams;
@@ -77,7 +77,8 @@ const Coins = async ({ searchParams }: NextPageProps) => {
         rowKey={(coin) => coin.id}
       />
 
-      <CoinsPagination
+      <PaginationRouter
+        basePath="/coins"
         currentPage={currentPage}
         totalPages={estimatedTotalPages}
         hasMorePages={hasMorePages}

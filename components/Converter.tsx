@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from "react";
 import { Input } from "./ui/input";
 import Image from "next/image";
@@ -28,9 +30,9 @@ const Converter = ({ symbol, icon, priceList }: ConverterProps) => {
         </div>
       </div>
 
-      <div className="divider">
+      <div>
         <div className="line">
-          <Image src="/converter.svg" alt="converter" width={32} height={32} className="icon" />
+          <Image src="/assets/converter.svg" alt="converter" width={32} height={32} className="icon mb-1.5" />
         </div>
 
         <div className="output-wrapper">
@@ -38,14 +40,14 @@ const Converter = ({ symbol, icon, priceList }: ConverterProps) => {
 
           <Select value={currency} onValueChange={setCurrency}>
             <SelectTrigger className="select-trigger" value={currency}>
-              <SelectValue>
+              <SelectValue className="select-value" placeholder="Select">
                 {currency.toUpperCase()}
               </SelectValue>
             </SelectTrigger>
             <SelectContent className="select-content" data-converter>
               {Object.keys(priceList).map((currencyCode) => (
                 <SelectItem value={currencyCode} key={currencyCode} className="select-item">
-                  {currency.toUpperCase()}
+                  {currencyCode.toUpperCase()}
                 </SelectItem>
               ))}
             </SelectContent>
