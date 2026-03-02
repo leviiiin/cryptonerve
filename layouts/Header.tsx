@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { useSearch } from "@/provider/SearchProvider";
 import { cn } from "@/utils/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +9,7 @@ import { usePathname } from "next/navigation";
 
 const Header = () => {
   const pathname = usePathname();
+  const { openModal } = useSearch();
 
   return <header>
     <div className="main-container inner">
@@ -25,14 +28,18 @@ const Header = () => {
           'is-home': true
         })}>Home</Link>
 
-        <p>Search Modal</p>
-
         <Link href="/coins" className={cn('nav-link', {
           'is-active': pathname === '/coins'
         })}>All Coins</Link>
+
+        <Button
+          className="nav-link text-[16px] bg-transparent hover:bg-transparent! hover:text-gray-300"
+          variant='ghost'
+          onClick={openModal}
+        >Search Coin</Button>
       </nav>
     </div>
-  </header>;
+  </header >;
 };
 
 export default Header;

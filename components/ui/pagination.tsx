@@ -8,7 +8,7 @@ import {
 import { cn } from "@/utils/utils"
 import { buttonVariants, type Button } from "@/components/ui/button"
 
-function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+function PaginationWrapper({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
       role="navigation"
@@ -117,7 +117,7 @@ function PaginationEllipsis({
 }
 
 export {
-  Pagination,
+  PaginationWrapper,
   PaginationContent,
   PaginationLink,
   PaginationItem,

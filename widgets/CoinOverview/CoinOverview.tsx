@@ -2,8 +2,8 @@
 import { coinGeckoApi } from '@/services/coingecko.actions';
 import Image from 'next/image';
 import { formatCurrency } from '@/utils/utils';
-import { CoinOverviewFallback } from '@/components/ui/fallback';
 import CandlestickChart from '@/components/CandlestickChart';
+import { CoinOverviewFallback } from './CoinOverviewFallback';
 
 const CoinOverview = async () => {
   try {

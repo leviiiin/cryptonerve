@@ -13,7 +13,7 @@ const Percentage = ({ percentage }: PercentageProps) => {
 
   const formatted = percentage.toFixed(1);
   const isPositive = percentage > 0;
-
+  
   return <div className={cn('price-change', isPositive ? 'text-green-500' : 'text-red-500')}>
     <p className="flex items-center gap-0.5">
       {isPositive && '+'}

@@ -77,7 +77,7 @@ export const useCoinGeckoWebSocket = ({
     }
 
     ws.onopen = () => setIsWsReady(true);
-    ws.onmessage = onmessage = handleMessage;
+    ws.onmessage = handleMessage;
     ws.onclose = () => setIsWsReady(false);
     ws.onerror = (error) => {
       setIsWsReady(false);

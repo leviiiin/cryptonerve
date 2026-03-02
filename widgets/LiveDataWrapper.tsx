@@ -54,7 +54,7 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
       priceChange24h={coin.market_data.price_change_24h_in_currency.usd}
     />
 
-    <Separator className="divider" />
+    <Separator className="divider mt-5" />
 
     <div className="trend">
       <CandlestickChart
@@ -73,8 +73,8 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
     <Separator className="divider" />
 
     {tradeColumns && (
-      <div className="trades">
-        <h4>Recent Trades</h4>
+      <div className="trades mt-5">
+        <h4 className="text-xl mb-2.5">Recent Trades</h4>
 
         <DataTable
           columns={tradeColumns}

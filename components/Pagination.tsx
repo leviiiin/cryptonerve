@@ -1,25 +1,18 @@
 'use client';
 
 import { buildPageNumbers, cn, ELLIPSIS } from "@/utils/utils";
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "./ui/pagination";
-import { useRouter } from "next/navigation";
+import { PaginationWrapper, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "./ui/pagination";
 
-const CoinsPagination = ({ currentPage, totalPages, hasMorePages }: Pagination) => {
-  const router = useRouter();
-
-  const handlePageChange = (page: number) => {
-    router.push(`/coins?page=${page}`);
-  }
-
+const Pagination = ({ currentPage, totalPages, hasMorePages, onPageChange }: Pagination) => {
   const pageNumbers = buildPageNumbers(currentPage, totalPages);
   const isLastPage = !hasMorePages || currentPage === totalPages;
 
   return (
-    <Pagination id="coins-pagination">
+    <PaginationWrapper id="coins-pagination">
       <PaginationContent className="pagination-content">
         <PaginationItem className="pagination-control prev">
           <PaginationPrevious
-            onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
+            onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
             className={currentPage === 1 ? 'control-disabled' : 'control-button'}
           />
         </PaginationItem>
@@ -31,7 +24,7 @@ const CoinsPagination = ({ currentPage, totalPages, hasMorePages }: Pagination) 
                 <span className="ellipsis">...</span>
               ) : (
                 <PaginationLink
-                  onClick={() => handlePageChange(page)}
+                    onClick={() => onPageChange(page)}
                   className={cn('page-link', {
                     'page-link-active': currentPage === page,
                   })}
@@ -45,13 +38,13 @@ const CoinsPagination = ({ currentPage, totalPages, hasMorePages }: Pagination) 
 
         <PaginationItem className="pagination-control next">
           <PaginationNext
-            onClick={() => !isLastPage && handlePageChange(currentPage + 1)}
+            onClick={() => !isLastPage && onPageChange(currentPage + 1)}
             className={isLastPage ? 'control-disabled' : 'control-button'}
           />
         </PaginationItem>
       </PaginationContent>
-    </Pagination>
+    </PaginationWrapper>
   )
 };
 
-export default CoinsPagination;
+export default Pagination;

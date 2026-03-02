@@ -37,3 +37,39 @@ export async function coinGeckoApi<T>(
 
   return response.json();
 }
+
+export async function getPools(
+  id: string,
+  network?: string | null,
+  contactAddress?: string | null,
+): Promise<PoolData> {
+  const fallback: PoolData = {
+    id: '',
+    address: '',
+    name: '',
+    network: '',
+  };
+
+  if (network && contactAddress) {
+    try {
+      const poolData = await coinGeckoApi<{ data: PoolData[] }>(
+        `/onchain/networks/${network}/tokens/${contactAddress}/pools`
+      )
+
+      return poolData.data?.[0] ?? fallback;
+    } catch (error) {
+      console.log(error);
+      return fallback;
+    }
+  }
+
+  try {
+    const poolData = await coinGeckoApi<{ data: PoolData[] }>(
+      '/onchain/search/pools', { query: id }
+    )
+
+    return poolData.data?.[0] ?? fallback;
+  } catch {
+    return fallback
+  }
+}

@@ -1,8 +1,10 @@
-import { CategoriesFallback, CoinOverviewFallback, TrendingCoinsFallback } from "@/components/ui/fallback";
-import CoinOverview from "@/widgets/CoinOverview";
-import TrendingCoins from "@/widgets/TrendingCoins";
-import Categories from "@/widgets/Categories";
+import CoinOverview from "@/widgets/CoinOverview/CoinOverview";
+import TrendingCoins from "@/widgets/TrendingCoins/TrendingCoins";
+import Categories from "@/widgets/Categories/Categories";
 import { Suspense } from "react";
+import { CategoriesFallback } from "@/widgets/Categories/CategoriesFallback";
+import { CoinOverviewFallback } from "@/widgets/CoinOverview/CoinOverviewFallback";
+import { TrendingCoinsFallback } from "@/widgets/TrendingCoins/TrendingCoinsFallback";
 
 const Page = async () => {
 
