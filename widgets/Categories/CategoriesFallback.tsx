@@ -45,7 +45,7 @@ export const CategoriesFallback = () => {
 
   return (
     <div id="categories-fallback">
-      <h4>Top Categories</h4>
+      <h4>📋 Top Categories</h4>
       <DataTable
         data={dummyData}
         columns={columns as any}

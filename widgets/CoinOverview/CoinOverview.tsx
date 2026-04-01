@@ -20,9 +20,24 @@ const CoinOverview = async () => {
 
     return (
       <div id="coin-overview">
+        <div
+          style={{
+            background: "linear-gradient(to right, #0a246a, #a6b4d0)",
+            color: "#ffffff",
+            fontSize: "12px",
+            fontWeight: "bold",
+            padding: "3px 8px",
+            fontFamily: "Tahoma, 'MS Sans Serif', sans-serif",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+          }}
+        >
+          📊 Bitcoin Overview (BTC/USD)
+        </div>
         <CandlestickChart data={coinOHLCData} coinId="bitcoin">
-          <div className="header pt-2">
-            <Image src={coin.image.large} alt={coin.name} width={56} height={56} />
+          <div className="header">
+            <Image src={coin.image.large} alt={coin.name} width={48} height={48} style={{ border: "1px solid #808080" }} />
             <div className="info">
               <p>
                 {coin.name} / {coin.symbol.toUpperCase()}
