@@ -31,7 +31,7 @@ export const TrendingCoinsFallback = () => {
 
   return (
     <div id="trending-coins-fallback">
-      <h4>Trending Coins</h4>
+      <h4>📈 Trending Coins</h4>
       <DataTable
         data={dummyData}
         columns={columns as any}
